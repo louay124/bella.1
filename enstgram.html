@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to My Digital Space | Enstgram</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --insta-gradient: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        --bg-dark: #000000;
+        --card-glass: rgba(255, 255, 255, 0.08);
+        --text-primary: #ffffff;
+        --text-secondary: #a8a8a8;
+        --accent-blue: #0095f6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .bg-glow {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%);
+        z-index: -1;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 20px;
+        text-align: center;
+        animation: fadeIn 1s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .welcome-msg {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        background: var(--insta-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .profile-section {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .story-ring {
+        width: 130px;
+        height: 130px;
+        margin: 0 auto;
+        padding: 4px;
+        background: var(--insta-gradient);
+        border-radius: 50%;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .story-ring:hover {
+        transform: scale(1.05);
+      }
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #000;
+        background: #222;
+      }
+
+      .live-badge {
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ed4956;
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 2px solid #000;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 25px 0;
+        background: var(--card-glass);
+        padding: 15px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+      }
+
+      .stat-item span {
+        display: block;
+      }
+      .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .links-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .link-card {
+        background: var(--card-glass);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+
+      .link-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: scale(1.02);
+        border-color: var(--accent-blue);
+      }
+
+      .link-card i {
+        font-size: 20px;
+        width: 35px;
+      }
+
+      #story-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .story-content {
+        width: 100%;
+        max-width: 400px;
+        height: 80vh;
+        background: #1a1a1a;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .story-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .close-story {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+      <div class="welcome-msg">Welcome to my digital world</div>
+
+      <div class="profile-section">
+        <div class="story-ring" id="story-trigger" onclick="openStory()">
+          <img
+            src="587309467_17899918503341790_2049375423033823944_n.jpg"
+            alt="Profile"
+            class="avatar"
+            id="profile-img"
+          />
+          <div class="live-badge">STORY</div>
+        </div>
+        <h2 style="margin-top: 15px">Bzen</h2>
+        <p style="color: var(--text-secondary); font-size: 14px">@bzen12333</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">97</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3169</span>
+          <span class="stat-label">Following</span>
+        </div>
+      </div>
+
+      <div class="links-list">
+        <a href="#" class="link-card"
+          ><i class="fab fa-youtube" style="color: #ff0000"></i> YouTube
+          Channel</a
+        >
+        <a href="" class="link-card"
+          ><i class="fab fa-discord" style="color: #5865f2"></i> Discord
+          Server</a
+        >
+        <a
+          href="https://www.snapchat.com/@bella123456vv?share_id=YmfgjqH6S4g&locale=fr-FR"
+          class="link-card"
+          ><i class="fab fa-snapchat" style="color: #fffc00"></i> Snapchat</a
+        >
+        <a href="https://instagram.com/bzen12333" class="link-card"
+          ><i class="fab fa-instagram"></i> Instagram Profile</a
+        >
+      </div>
+
+      <footer style="margin-top: 40px; font-size: 12px; color: #555">
+        &copy; Official Profile for Baraa Alassali
+      </footer>
+    </div>
+
+    <div id="story-modal">
+      <span class="close-story" onclick="closeStory()">&times;</span>
+      <div class="story-content">
+        <img
+          src="587309467_17899918503341790_2049375423033823944_n.jpg"
+          class="story-img"
+          alt="Story"
+        />
+        <div
+          style="
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-weight: bold;
+          "
+        >
+          My Latest Story ✨
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Story Logic
+      function openStory() {
+        document.getElementById("story-modal").style.display = "flex";
+      }
+
+      function closeStory() {
+        document.getElementById("story-modal").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
